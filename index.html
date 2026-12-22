@@ -1,1210 +1,627 @@
 <!doctype html>
-<html class="light" lang="tr">
-  <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>HaDoLeM - İşin Geleceğini Otomatikleştiriyoruz</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&family=Inter:wght@300;400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script>
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              primary: "#0052FF",
-              secondary: "#64748B",
-              tertiary: "#00D1FF",
-              neutral: "#F8FAFC",
-              "on-primary": "#ffffff",
-              "on-surface": "#191c1e",
-              "on-surface-variant": "#424656",
-              surface: "#F8FAFC",
-              "surface-dim": "#E2E8F0",
-              "surface-container": "#F1F5F9",
-              "surface-container-low": "#F8FAFC",
-              "surface-container-high": "#E2E8F0",
-              outline: "#727687",
-              "outline-variant": "#CBD5E1",
-            },
-            borderRadius: {
-              DEFAULT: "0.5rem",
-              lg: "0.75rem",
-              xl: "1rem",
-              "2xl": "1.5rem",
-              "3xl": "2rem",
-            },
-            fontFamily: {
-              headline: ["Manrope", "sans-serif"],
-              body: ["Inter", "sans-serif"],
-              label: ["Inter", "sans-serif"],
-            },
-          },
-        },
-      };
-    </script>
-    <style>
-      body {
-        font-family: "Inter", sans-serif;
-        background-color: #f8fafc;
-        color: #191c1e;
-      }
-      .font-headline {
-        font-family: "Manrope", sans-serif;
-      }
-      .material-symbols-outlined {
-        font-variation-settings:
-          "FILL" 0,
-          "wght" 400,
-          "GRAD" 0,
-          "opsz" 24;
-      }
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadolem — Yapay Zekâ Ajanları ve İş Akışı Otomasyonu</title>
+<meta name="description" content="Hadolem, müşteri desteği, satış ve randevu süreçleriniz için kullandığınız araçlarla çalışan yapay zekâ ajanları ve otomasyonlar geliştirir.">
 
-      /* Animated gradient background for hero */
-      .hero-gradient {
-        background:
-          radial-gradient(
-            ellipse 80% 60% at 70% 20%,
-            rgba(0, 82, 255, 0.08) 0%,
-            transparent 60%
-          ),
-          radial-gradient(
-            ellipse 60% 50% at 20% 80%,
-            rgba(0, 209, 255, 0.06) 0%,
-            transparent 60%
-          ),
-          #f8fafc;
-      }
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#62f5ce;--line:#ffffff1c;scroll-behavior:smooth}
+body{margin:0;background:#07090d;color:#f7f9fa;font:16px/1.55 'Segoe UI',Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+a:hover,nav a:hover{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(88%,1160px);margin:auto}
+.top,footer .wrap,nav,.logo,.btn,.actions,.tools{display:flex;align-items:center}
+.top,footer .wrap,.tools{justify-content:space-between}
+.top{height:90px;position:relative;z-index:2}
+.logo{font:bold 29px Arial;letter-spacing:-1.6px;gap:11px}
+.mark{display:flex;gap:4px;transform:skew(-18deg);align-items:center;margin:0 4px}
+.mark i{width:7px;height:28px;border-radius:2px;background:var(--accent)}
+.mark i:nth-child(2){height:14px}
+nav{gap:36px;color:#bbc2cb;font-size:15px}
+.btn{justify-content:center;gap:14px;border-radius:40px;padding:14px 24px;font-weight:600;font-size:15px;transition:.2s}
+.btn span{font:21px/1 Arial}
+.outline{border:1px solid #ffffff40;padding:10px 20px}
+.outline:hover{border-color:var(--accent)}
+.primary{background:var(--accent);color:#051710}
+.primary:hover{background:#acffe9;color:#051710;transform:translateY(-2px)}
+#menu{display:none}
+.intro{overflow:hidden;position:relative;background:radial-gradient(560px 460px at 76% 330px,#08303970,transparent 44%)}
+.hero{position:relative;display:flex;align-items:center;min-height:clamp(545px,46vw,680px);padding:65px 0 92px}
+.copy{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:11px;font:600 12px 'Segoe UI',sans-serif;letter-spacing:1.9px;color:var(--accent);margin:0 0 24px}
+.eyebrow:before{content:'';width:7px;height:7px;background:currentColor;border-radius:100%;box-shadow:0 0 14px #56ffcd}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(48px,5.05vw,68px);line-height:1.09;letter-spacing:-.059em;font-weight:600}
+h1 em{font-style:normal;background:linear-gradient(110deg,#7dffcf,#54d9ec);background-clip:text;color:transparent}
+.lead{max-width:490px;font-size:clamp(17px,1.4vw,20px);color:#adb6c1;margin:25px 0 34px;line-height:1.6}
+.actions{gap:28px}
+.play{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px}
+.play:before{content:'';width:30px;height:30px;border:1px solid #ffffff50;border-radius:50%;background:none}
+.play:after{content:'';position:absolute;margin-left:13px;border:5px solid transparent;border-left:8px solid currentColor}
+#art{position:absolute;width:66%;aspect-ratio:1;right:-10%;top:50%;transform:translateY(-51%);pointer-events:none}
+.band{border-block:1px solid var(--line);background:#0a0d12}
+.tools{gap:22px;min-height:114px;color:#aab1bc}
+.tools p{font-size:14px;line-height:1.5;color:#929ba9}
+.tools b{display:flex;align-items:center;gap:9px;font:600 22px Arial;letter-spacing:-.9px}
+.tools b:nth-child(5){font-weight:800;letter-spacing:-1px}
+.services,.process{padding:96px 0;border-bottom:1px solid var(--line)}
+#cozumler h2, #ornekler h2, #surec h2 {
+  font: 500 clamp(1.875rem, 3.6vw, 3rem)/1.2 Manrope, 'Segoe UI', sans-serif;
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin-top:48px}
+.columns article{border-top:1px solid #314046;padding-top:24px}
+.columns h3{font-size:24px;letter-spacing:-.035em;font-weight:600;margin-bottom:12px}
+.columns p{color:#aab3c0;line-height:1.7}
+.process{border-top:1px solid var(--line)}
+.process summary{cursor:pointer;padding:23px 0;font-size:21px;list-style:none}
+.process summary:after{content:'+';float:right;color:var(--accent)}
+.process details[open] summary:after{content:'−'}
+.process details{border-bottom:1px solid var(--line)}
+.process details p{max-width:680px;color:#aab3c0;padding-bottom:22px}
+.process h2{margin-bottom:30px}
+footer .wrap{padding:30px 0;border-top:1px solid var(--line);color:#aab3c0}
+@media(max-width:960px){
+nav{gap:16px;font-size:14px}
+.lead{max-width:410px}
+.tools b{font-size:18px}
+.tools{gap:12px}
+}
+@media(max-width:820px){
+.top{height:74px;gap:14px}
+.logo{font-size:24px;margin-right:auto}
+.mark i{height:23px;width:6px}
+.outline{font-size:13px;padding:8px 13px;gap:7px}
+#menu{display:block;color:white;background:none;border:0;font-size:24px;padding:3px}
+nav{display:none;position:absolute;top:100%;background:#10151c;left:0;right:0;border-radius:16px;padding:24px;font-size:17px}
+nav.open{display:grid}
+.hero{display:block;padding:52px 0 0}
+#art{display:block;position:relative;transform:none;width:min(124%,570px);margin:-6% auto -7%;left:50%;translate:-50% 0}
+h1{font-size:clamp(32px,9.35vw,58px)}
+.lead{max-width:520px;margin:20px 0 26px}
+.eyebrow{font-size:10px;letter-spacing:1.5px;margin-bottom:17px}
+.actions{gap:18px;flex-wrap:wrap}
+.primary,.play{font-size:14px;gap:8px}
+.primary{padding:13px 17px}
+.tools{display:grid;grid-template-columns:1fr 1fr;padding:30px 0;gap:20px}
+.tools p{grid-column:1/-1}
 
-      /* CTA gradient */
-      .luminous-cta {
-        background: linear-gradient(
-          135deg,
-          #0052ff 0%,
-          #0041cc 50%,
-          #0052ff 100%
-        );
-      }
+.columns{grid-template-columns:1fr;gap:30px;margin-top:30px}
+.services,.process{padding:64px 0}
+}
+@media(max-width:370px){
+.top{gap:7px}
+.top .logo{font-size:20px;gap:6px}
+.top .outline{white-space:nowrap;padding:7px 10px;font-size:12px}
+.top .outline span{display:none}
+.actions{gap:12px}
+.primary,.play{font-size:12px}
+.primary{padding:11px 12px}
+}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 
-      /* Card hover glow */
-      .card-glow {
-        transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      }
-      .card-glow:hover {
-        box-shadow: 0 20px 60px -15px rgba(0, 82, 255, 0.15);
-        transform: translateY(-4px);
-      }
 
-      /* Subtle noise texture overlay */
-      .noise-overlay::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        opacity: 0.03;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        pointer-events: none;
-      }
+#ornekler { background:#07090d; color:#f6f8fa; padding:90px 6%; scroll-margin-top:70px; }
+#ornekler .demo-wrap { max-width:1160px; margin:auto; }
+#ornekler header { margin-bottom:30px; }
+#ornekler header p { color:#a3acb7; margin:12px 0 0; }
+#ornekler header .demo-label, #ornekler small { color:#62f5ce; font-size:.72rem; font-weight:700; letter-spacing:.13em; }
+#ornekler h2 { margin-top: .25em; }
+#ornekler .demo-panel { border:1px solid #252e37; border-radius:20px; background:#0c1016; padding:clamp(16px,4vw,32px); }
+#ornekler .demo-options, #ornekler .demo-footer { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+#ornekler button { cursor:pointer; font:inherit; border:1px solid #33404c; border-radius:9px; padding:9px 14px; background:transparent; color:#e4e9ef; }
+#ornekler button:hover, #ornekler button[aria-pressed=true] { border-color:#62f5ce; color:#62f5ce; background:#142622; }
+#ornekler button:focus-visible { outline:2px solid #62f5ce; outline-offset:4px; }
+#ornekler .demo-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; padding:0; margin:20px 0; list-style:none; }
+#ornekler li { border:1px solid #28313b; background:#10161e; border-radius:12px; padding:18px; min-height:114px; }
+body:has(#chat[open]){overflow:hidden}
+#chat{padding:0;width:min(520px,94vw);max-width:none;max-height:none;border:1px solid #324149;border-radius:22px;color:white;background:#0c1117;box-shadow:0 30px 100px #0009}
+#chat::backdrop{background:#020508c9;backdrop-filter:blur(7px)}
+.chat-shell{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(690px,92dvh)}
+.chat-top,.chat-bottom{display:flex;align-items:center;gap:16px;padding:18px 22px;background:#10171e}
+.chat-top{border-bottom:1px solid #ffffff14}
+.chat-top strong{font-size:18px}
+.chat-top p,.chat-count,.typing{font-size:13px;color:#a6b6c2}
+#chat .chat-close{margin-left:auto;font:26px/1 Arial;padding:5px 9px;border:0}
+.chat-feed{overflow-y:auto;overscroll-behavior:contain;padding:20px;scrollbar-width:thin;scrollbar-color:#344652 transparent}
+.chat-feed>div{width:fit-content;max-width:86%;margin-bottom:16px}
+.chat-feed strong{display:block;font-size:12px;margin:0 4px 5px;color:var(--accent)}
+.chat-feed p{padding:11px 15px;border-radius:4px 17px 17px;background:#14342f;color:#e0fff7;font-size:15px;line-height:1.48}
+.chat-feed .customer,.typing.right{margin-left:auto}
+.customer strong{text-align:right;color:#aabaca}
+.customer p{background:#23303e;color:#f5f8ff;border-radius:17px 4px 17px 17px}
+.typing:after{content:' •••';color:var(--accent);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.typing:after{animation:none}}
+.chat-bottom{border-top:1px solid #ffffff14;gap:10px}
+.chat-count{margin-right:auto;font-variant-numeric:tabular-nums}
+#chat .chat-bottom button{font-size:14px;padding:9px 13px}
+#chat .chat-toggle{background:var(--accent);color:#07110e;font-weight:600}
+@media(max-width:430px){
+  .chat-top,.chat-bottom,.chat-feed{padding:13px}
+  .chat-bottom{gap:6px}
+  #chat .chat-bottom button{font-size:13px;padding:9px 7px}
+  .chat-feed>div{max-width:94%}
+  #ornekler .demo-options button{width:100%;text-align:left}
+}
+#ornekler li p { color:#e0e6ed; margin:10px 0 0; line-height:1.5; }
+#ornekler .demo-play { color:#07110e; background:#62f5ce; border-color:#62f5ce; font-weight:700; }
+#ornekler .demo-play:hover { color:#07110e; background:#a0ffe5; }
+#ornekler .demo-footer p { color:#a3acb7; margin:0 0 0 5px; font-size:.85rem; }
+@media (max-width:680px) { #ornekler { padding-block:64px; } #ornekler .demo-steps { grid-template-columns:1fr; } #ornekler li { min-height:0; } }
 
-      /* Scroll-triggered fade-in */
-      .fade-up {
-        opacity: 0;
-        transform: translateY(30px);
-        transition:
-          opacity 0.7s ease,
-          transform 0.7s ease;
-      }
-      .fade-up.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
 
-      /* Stagger delays */
-      .delay-1 {
-        transition-delay: 0.1s;
-      }
-      .delay-2 {
-        transition-delay: 0.2s;
-      }
-      .delay-3 {
-        transition-delay: 0.3s;
-      }
-      .delay-4 {
-        transition-delay: 0.4s;
-      }
-      .delay-5 {
-        transition-delay: 0.5s;
-      }
+#iletisim{background:#07090d;color:#fff;padding:100px 6%;font-family:inherit}
+#iletisim .contact-inner{max-width:1160px;margin:auto}
+#iletisim h2{font-weight:600;font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;letter-spacing:-.04em;margin:0 0 56px}
+#iletisim .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+#iletisim .contact-label{color:#a9b3b6;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px}
+#iletisim .contact-email{color:#fff;font-size:clamp(1.2rem,2.4vw,1.8rem);text-decoration:none;overflow-wrap:anywhere}
+#iletisim .contact-email:hover{text-decoration:underline;text-decoration-color:#62f5ce}
+#iletisim button{font:inherit;cursor:pointer}
+#iletisim .contact-copy{display:block;margin-top:20px;background:transparent;color:#62f5ce;border:1px solid #34433f;border-radius:99px;padding:10px 16px}
+#iletisim label{display:block;margin-bottom:14px;font-size:1.1rem}
+#iletisim textarea{box-sizing:border-box;width:100%;min-height:140px;resize:vertical;background:#11161a;border:1px solid #394340;border-radius:12px;color:#fff;padding:16px;font:inherit}
+#iletisim textarea:focus-visible,#iletisim button:focus-visible,#iletisim a:focus-visible{outline:2px solid #62f5ce;outline-offset:4px}
+#iletisim .contact-submit{margin-top:16px;background:#62f5ce;color:#07090d;border:0;border-radius:99px;padding:14px 22px;font-weight:700}
+#iletisim .contact-note{color:#a9b3b6;font-size:.88rem;line-height:1.6;margin:14px 0 0}
+@media(max-width:700px){#iletisim{padding:72px 6%}#iletisim h2{margin-bottom:40px}#iletisim .contact-grid{grid-template-columns:1fr;gap:44px}}
+</style>
+<!-- Manrope
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
 
-      /* Floating animation */
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-12px);
-        }
-      }
-      .float-slow {
-        animation: float 6s ease-in-out infinite;
-      }
-      .float-medium {
-        animation: float 4s ease-in-out infinite 1s;
-      }
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
 
-      /* Counter animation */
-      @keyframes countUp {
-        from {
-          opacity: 0;
-          transform: scale(0.5);
-        }
-        to {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
 
-      /* Horizontal line animation */
-      .line-reveal {
-        width: 0;
-        transition: width 1s ease;
-      }
-      .line-reveal.visible {
-        width: 100%;
-      }
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
 
-      /* Nav link hover underline */
-      .nav-link {
-        position: relative;
-      }
-      .nav-link::after {
-        content: "";
-        position: absolute;
-        bottom: -4px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: #0052ff;
-        transition: width 0.3s ease;
-      }
-      .nav-link:hover::after {
-        width: 100%;
-      }
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
 
-      /* Smooth scroll */
-      html {
-        scroll-behavior: smooth;
-      }
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
 
-      /* Selection color */
-      ::selection {
-        background: rgba(0, 82, 255, 0.15);
-        color: #0052ff;
-      }
-    </style>
-  </head>
-  <body class="bg-surface text-on-surface antialiased">
-    <!-- Navigation -->
-    <header
-      class="sticky top-0 w-full z-50 bg-white/80 backdrop-blur-2xl border-b border-outline-variant/30"
-    >
-      <div
-        class="flex justify-between items-center max-w-7xl mx-auto px-6 lg:px-8 h-20"
-      >
-        <a
-          href="#"
-          class="text-2xl font-extrabold tracking-tight text-on-surface font-headline"
-        >
-          <span class="text-primary">Ha</span><span>Do</span
-          ><span class="text-tertiary">Le</span><span>M</span>
-        </a>
-        <nav class="hidden md:flex gap-8 items-center">
-          <a
-            class="nav-link text-secondary hover:text-primary transition-colors font-label text-sm font-medium tracking-wide"
-            href="#hizmetler"
-            >Hizmetler</a
-          >
-          <a
-            class="nav-link text-secondary hover:text-primary transition-colors font-label text-sm font-medium tracking-wide"
-            href="#surec"
-            >Surecimiz</a
-          >
-          <a
-            class="nav-link text-secondary hover:text-primary transition-colors font-label text-sm font-medium tracking-wide"
-            href="#neden"
-            >Neden Biz</a
-          >
-          <a
-            class="nav-link text-secondary hover:text-primary transition-colors font-label text-sm font-medium tracking-wide"
-            href="#vizyon"
-            >Vizyon</a
-          >
-        </nav>
-        <a
-          href="#iletisim"
-          class="luminous-cta text-on-primary px-7 py-2.5 rounded-full font-semibold text-sm hover:opacity-90 transition-opacity shadow-lg shadow-primary/20"
-        >
-          Gorusme Planla
-        </a>
-      </div>
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<style>
+@font-face {
+  font-family: Manrope;
+  font-weight: 500;
+  font-display: swap;
+  src: url(data:font/ttf;base64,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) format('truetype');
+}
+</style>
+</head>
+<body id="bas">
+<div class="intro">
+<header class="wrap top">
+  <a class="logo" href="#bas"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>hadolem</a>
+  <nav id="nav"><a href="#cozumler">Çözümler</a><a href="#ornekler">Örnek Akışlar</a><a href="#surec">Nasıl Çalışıyoruz?</a></nav>
+  <a class="btn outline" href="#iletisim">İletişime Geç <span>↗</span></a>
+  <button id="menu" aria-label="Menü" aria-controls="nav" aria-expanded="false">☰</button>
+</header>
+
+<main><section class="wrap hero">
+  <div class="copy">
+    <p class="eyebrow">YAPAY ZEKÂ &amp; OTOMASYON</p>
+    <h1>İşletmenize özel<br><em>yapay zekâ ajanları</em></h1>
+    <p class="lead">Müşteri sorularını yanıtlayan, randevuları planlayan ve satış fırsatlarını takip eden yapay zekâ ajanları geliştiriyoruz.</p>
+    <div class="actions">
+      <a class="btn primary" href="#iletisim">Projenizi Anlatın <span>↗</span></a>
+      <a class="play" href="#ornekler">Demoyu Deneyin</a>
+    </div>
+  </div>
+  <canvas id="art" aria-hidden="true"></canvas>
+</section>
+<div class="band">
+ <div class="wrap tools">
+  <p>Örnek entegrasyonlar</p>
+  <b>OpenAI</b>
+  <b>Microsoft</b>
+  <b>Google</b>
+  <b>slack</b>
+  <b>n8n</b>
+ </div>
+</div>
+<section id="cozumler" class="wrap services">
+ <p class="eyebrow">ÇÖZÜMLER</p>
+ <h2>Ekibiniz hangi işi devretmek ister?</h2>
+ <div class="columns">
+  <article><h3>Müşteri desteği</h3><p>Sohbet ajanı, müşterinin siparişini bulur ve kargo durumunu paylaşır. Özel bir talep geldiğinde konuşmayı özetleyip ekibinize aktarır.</p></article>
+  <article><h3>Satış takibi</h3><p>Teklif isteyen müşteriden eksik bilgileri toplar, satış sisteminde kayıt açar ve doğru kişiye hatırlatma gönderir.</p></article>
+  <article><h3>İş akışı otomasyonu</h3><p>Gelen e-postalardaki siparişleri tabloya aktarır, eksik alanları işaretler ve gün sonunda ekibinize bir özet gönderir.</p></article>
+ </div>
+</section>
+<section id="ornekler" aria-labelledby="demo-heading">
+  <div class="demo-wrap">
+    <header>
+      <p class="demo-label">ETKİLEŞİMLİ ÖRNEK</p>
+      <h2 id="demo-heading">Bir iş akışını deneyin.</h2>
+      <p>Bir senaryo seçin ve yapay zekâ ajanının talebi nasıl sonuçlandırdığını görün.</p>
     </header>
-
-    <main>
-      <!-- ==================== HERO ==================== -->
-      <section
-        class="relative min-h-[90vh] flex items-center hero-gradient noise-overlay overflow-hidden"
-      >
-        <!-- Decorative elements -->
-        <div
-          class="absolute top-20 right-[10%] w-72 h-72 rounded-full bg-tertiary/5 blur-3xl float-slow pointer-events-none"
-        ></div>
-        <div
-          class="absolute bottom-20 left-[5%] w-96 h-96 rounded-full bg-primary/5 blur-3xl float-medium pointer-events-none"
-        ></div>
-
-        <!-- Grid lines decorative -->
-        <div class="absolute inset-0 pointer-events-none opacity-[0.03]">
-          <div class="absolute top-0 left-1/4 w-px h-full bg-on-surface"></div>
-          <div class="absolute top-0 left-2/4 w-px h-full bg-on-surface"></div>
-          <div class="absolute top-0 left-3/4 w-px h-full bg-on-surface"></div>
-        </div>
-
-        <div
-          class="max-w-7xl mx-auto px-6 lg:px-8 w-full grid lg:grid-cols-2 gap-12 lg:gap-20 items-center relative z-10 py-20"
-        >
-          <div>
-            <div
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/5 border border-primary/10 mb-8 fade-up"
-            >
-              <span
-                class="w-2 h-2 rounded-full bg-tertiary animate-pulse"
-              ></span>
-              <span
-                class="text-xs font-semibold tracking-widest text-primary font-label uppercase"
-                >Agentic AI Cozumleri</span
-              >
-            </div>
-
-            <h1
-              class="text-5xl md:text-6xl lg:text-7xl font-extrabold font-headline leading-[1.05] tracking-tight text-on-surface mb-8 fade-up delay-1"
-            >
-              Isin Gelecegini <br />
-              <span class="relative inline-block">
-                <span class="text-primary">Otomatiklestiriyoruz</span>
-                <svg
-                  class="absolute -bottom-2 left-0 w-full"
-                  viewBox="0 0 300 12"
-                  fill="none"
-                >
-                  <path
-                    d="M2 8C50 2 100 2 150 6C200 10 250 4 298 8"
-                    stroke="#00D1FF"
-                    stroke-width="3"
-                    stroke-linecap="round"
-                    opacity="0.4"
-                  />
-                </svg>
-              </span>
-            </h1>
-
-            <p
-              class="text-lg md:text-xl text-secondary max-w-lg mb-10 leading-relaxed font-body fade-up delay-2"
-            >
-              Isletmelerin tekrarlayan ve zaman alici gorevlerini, ajan tabanli
-              yapay zeka teknolojileriyle otomatiklestiren yeni nesil bir
-              dijital hizmet sirketiyiz.
-            </p>
-
-            <div class="flex flex-wrap gap-4 fade-up delay-3">
-              <a
-                href="#iletisim"
-                class="luminous-cta text-on-primary px-10 py-4 rounded-full font-bold text-base shadow-xl shadow-primary/25 hover:shadow-primary/40 hover:scale-[1.02] transition-all"
-              >
-                Hemen Baslayalim
-              </a>
-              <a
-                href="#surec"
-                class="group px-10 py-4 rounded-full bg-white border border-outline-variant/50 text-on-surface font-bold text-base hover:border-primary/30 hover:bg-primary/[0.02] transition-all flex items-center gap-2"
-              >
-                Yaklasimimiz
-                <span
-                  class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform"
-                  >arrow_forward</span
-                >
-              </a>
-            </div>
-
-            <!-- Quick stats -->
-            <div
-              class="flex gap-10 mt-14 pt-8 border-t border-outline-variant/30 fade-up delay-4"
-            >
-              <div>
-                <div
-                  class="text-3xl font-extrabold font-headline text-on-surface"
-                >
-                  %70
-                </div>
-                <div class="text-sm text-secondary font-label mt-1">
-                  Verimlilik Artisi
-                </div>
-              </div>
-              <div>
-                <div
-                  class="text-3xl font-extrabold font-headline text-on-surface"
-                >
-                  7/24
-                </div>
-                <div class="text-sm text-secondary font-label mt-1">
-                  Kesintisiz Hizmet
-                </div>
-              </div>
-              <div>
-                <div
-                  class="text-3xl font-extrabold font-headline text-on-surface"
-                >
-                  %99.9
-                </div>
-                <div class="text-sm text-secondary font-label mt-1">
-                  Dogruluk Orani
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Hero visual -->
-          <div class="relative hidden lg:flex items-center justify-center">
-            <!-- Abstract geometric composition -->
-            <div class="relative w-full aspect-square max-w-[500px]">
-              <!-- Main circle -->
-              <div
-                class="absolute inset-[10%] rounded-full border-2 border-primary/10 float-slow"
-              ></div>
-              <!-- Inner circle -->
-              <div
-                class="absolute inset-[25%] rounded-full border border-tertiary/15 float-medium"
-              ></div>
-              <!-- Center icon -->
-              <div class="absolute inset-0 flex items-center justify-center">
-                <div
-                  class="w-32 h-32 rounded-3xl bg-gradient-to-br from-primary to-primary/80 flex items-center justify-center shadow-2xl shadow-primary/30"
-                >
-                  <span
-                    class="material-symbols-outlined text-white text-6xl"
-                    style="
-                      font-variation-settings:
-                        &quot;FILL&quot; 1,
-                        &quot;wght&quot; 300;
-                    "
-                    >neurology</span
-                  >
-                </div>
-              </div>
-              <!-- Orbiting elements -->
-              <div
-                class="absolute top-[8%] right-[15%] w-16 h-16 rounded-2xl bg-white border border-outline-variant/40 shadow-lg flex items-center justify-center float-medium"
-              >
-                <span class="material-symbols-outlined text-tertiary text-2xl"
-                  >smart_toy</span
-                >
-              </div>
-              <div
-                class="absolute bottom-[12%] left-[10%] w-14 h-14 rounded-xl bg-white border border-outline-variant/40 shadow-lg flex items-center justify-center float-slow"
-              >
-                <span class="material-symbols-outlined text-primary text-2xl"
-                  >mail</span
-                >
-              </div>
-              <div
-                class="absolute top-[40%] left-[2%] w-12 h-12 rounded-lg bg-white border border-outline-variant/40 shadow-lg flex items-center justify-center float-medium"
-              >
-                <span class="material-symbols-outlined text-secondary text-xl"
-                  >hub</span
-                >
-              </div>
-              <div
-                class="absolute bottom-[25%] right-[5%] w-14 h-14 rounded-xl bg-white border border-outline-variant/40 shadow-lg flex items-center justify-center float-slow"
-              >
-                <span class="material-symbols-outlined text-tertiary text-2xl"
-                  >database</span
-                >
-              </div>
-              <!-- Connecting dots -->
-              <div
-                class="absolute top-[18%] left-[30%] w-3 h-3 rounded-full bg-tertiary/40"
-              ></div>
-              <div
-                class="absolute bottom-[30%] right-[25%] w-2 h-2 rounded-full bg-primary/30"
-              ></div>
-              <div
-                class="absolute top-[55%] right-[12%] w-2.5 h-2.5 rounded-full bg-tertiary/25"
-              ></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== HIZMETLER (Services) ==================== -->
-      <section class="py-28 lg:py-36 bg-white relative" id="hizmetler">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-          <div
-            class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-8"
-          >
-            <div class="max-w-2xl fade-up">
-              <span
-                class="text-primary font-bold tracking-[0.2em] font-label uppercase text-xs mb-4 block"
-                >Hizmetlerimiz</span
-              >
-              <h2
-                class="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-on-surface leading-tight"
-              >
-                Isletmenize Ozel <br />Akilli Cozumler
-              </h2>
-            </div>
-            <p
-              class="text-secondary text-lg max-w-sm font-body fade-up delay-1"
-            >
-              Tekrarlayan gorevleri otomatiklestirin, hiz ve olceklenebilirlik
-              kazanin.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Service 1 -->
-            <div
-              class="card-glow bg-surface rounded-2xl p-8 border border-outline-variant/20 fade-up delay-1"
-            >
-              <div
-                class="w-12 h-12 bg-primary/8 rounded-xl flex items-center justify-center mb-6"
-              >
-                <span class="material-symbols-outlined text-primary text-2xl"
-                  >mail</span
-                >
-              </div>
-              <h3 class="text-xl font-bold font-headline mb-3 text-on-surface">
-                E-posta Otomasyonu
-              </h3>
-              <p class="text-secondary leading-relaxed font-body text-sm">
-                Gelen musteri e-postalarini analiz eden ve otomatik yanitlayan
-                akilli sistemler. Manuel e-posta yonetimi artik gecmiste kaldi.
-              </p>
-            </div>
-
-            <!-- Service 2 -->
-            <div
-              class="card-glow bg-surface rounded-2xl p-8 border border-outline-variant/20 fade-up delay-2"
-            >
-              <div
-                class="w-12 h-12 bg-tertiary/8 rounded-xl flex items-center justify-center mb-6"
-              >
-                <span class="material-symbols-outlined text-tertiary text-2xl"
-                  >smart_toy</span
-                >
-              </div>
-              <h3 class="text-xl font-bold font-headline mb-3 text-on-surface">
-                Akilli Chatbotlar
-              </h3>
-              <p class="text-secondary leading-relaxed font-body text-sm">
-                7/24 musteri iletisimi saglayan, dogal dil isleme tabanli
-                chatbot cozumleri. Musterileriniz her zaman bir muhatap bulur.
-              </p>
-            </div>
-
-            <!-- Service 3 -->
-            <div
-              class="card-glow bg-surface rounded-2xl p-8 border border-outline-variant/20 fade-up delay-3"
-            >
-              <div
-                class="w-12 h-12 bg-primary/8 rounded-xl flex items-center justify-center mb-6"
-              >
-                <span class="material-symbols-outlined text-primary text-2xl"
-                  >sync_alt</span
-                >
-              </div>
-              <h3 class="text-xl font-bold font-headline mb-3 text-on-surface">
-                Veri Akisi Otomasyonu
-              </h3>
-              <p class="text-secondary leading-relaxed font-body text-sm">
-                Farkli platformlar arasinda veri akisi ve surec otomasyonu.
-                Sistemleriniz kusursuz sekilde birbirleriyle konusur.
-              </p>
-            </div>
-
-            <!-- Service 4 -->
-            <div
-              class="card-glow bg-surface rounded-2xl p-8 border border-outline-variant/20 fade-up delay-1"
-            >
-              <div
-                class="w-12 h-12 bg-tertiary/8 rounded-xl flex items-center justify-center mb-6"
-              >
-                <span class="material-symbols-outlined text-tertiary text-2xl"
-                  >integration_instructions</span
-                >
-              </div>
-              <h3 class="text-xl font-bold font-headline mb-3 text-on-surface">
-                Entegre Is Akislari
-              </h3>
-              <p class="text-secondary leading-relaxed font-body text-sm">
-                Internet tabanli araclarla entegre calisan is akislari. Mevcut
-                yazilimlarinizla sorunsuz entegrasyon.
-              </p>
-            </div>
-
-            <!-- Service 5 -->
-            <div
-              class="card-glow bg-surface rounded-2xl p-8 border border-outline-variant/20 fade-up delay-2 md:col-span-2 lg:col-span-1"
-            >
-              <div
-                class="w-12 h-12 bg-primary/8 rounded-xl flex items-center justify-center mb-6"
-              >
-                <span class="material-symbols-outlined text-primary text-2xl"
-                  >precision_manufacturing</span
-                >
-              </div>
-              <h3 class="text-xl font-bold font-headline mb-3 text-on-surface">
-                Dijital Ajanlar
-              </h3>
-              <p class="text-secondary leading-relaxed font-body text-sm">
-                Tekrarlayan gorevleri bagimsiz sekilde yoneten dijital ajanlar.
-                Sizin yerinize dusunur, karar verir ve uygular.
-              </p>
-            </div>
-
-            <!-- Highlight card -->
-            <div
-              class="luminous-cta rounded-2xl p-8 text-white relative overflow-hidden fade-up delay-3"
-            >
-              <div class="absolute inset-0 opacity-10 pointer-events-none">
-                <div
-                  class="absolute -top-10 -right-10 w-40 h-40 bg-white rounded-full blur-2xl"
-                ></div>
-              </div>
-              <div class="relative z-10">
-                <span
-                  class="material-symbols-outlined text-4xl mb-4 block opacity-80"
-                  >trending_up</span
-                >
-                <h3 class="text-xl font-bold font-headline mb-3">
-                  Manuel is yukunu azaltin
-                </h3>
-                <p class="text-white/80 text-sm font-body leading-relaxed">
-                  Hiz, dogruluk ve olceklenebilirlik kazanirken insan
-                  kaynaginizi stratejik alanlara yonlendirin.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== SUREC (Process) ==================== -->
-      <section
-        class="py-28 lg:py-36 bg-surface relative overflow-hidden"
-        id="surec"
-      >
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-          <div class="text-center mb-20 fade-up">
-            <span
-              class="text-primary font-bold tracking-[0.2em] font-label uppercase text-xs mb-4 block"
-              >Surecimiz</span
-            >
-            <h2
-              class="text-4xl md:text-5xl lg:text-6xl font-extrabold font-headline tracking-tight text-on-surface"
-            >
-              Nasil Calisiyoruz?
-            </h2>
-          </div>
-
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative"
-          >
-            <!-- Connecting line -->
-            <div
-              class="hidden lg:block absolute top-16 left-[12.5%] right-[12.5%] h-px bg-gradient-to-r from-primary/20 via-tertiary/20 to-primary/20"
-            ></div>
-
-            <!-- Step 1 -->
-            <div class="relative fade-up delay-1">
-              <div
-                class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-headline font-extrabold text-lg mb-6 relative z-10 shadow-lg shadow-primary/20"
-              >
-                1
-              </div>
-              <h4 class="text-xl font-bold font-headline mb-3 text-on-surface">
-                Analiz
-              </h4>
-              <p class="text-secondary font-body text-sm leading-relaxed">
-                Is sureclerinizi detayli olarak analiz ederiz. Yapisal
-                verimsizlikleri ve otomasyon adaylarini belirleriz.
-              </p>
-            </div>
-
-            <!-- Step 2 -->
-            <div class="relative fade-up delay-2">
-              <div
-                class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-headline font-extrabold text-lg mb-6 relative z-10 shadow-lg shadow-primary/20"
-              >
-                2
-              </div>
-              <h4 class="text-xl font-bold font-headline mb-3 text-on-surface">
-                Tasarim
-              </h4>
-              <p class="text-secondary font-body text-sm leading-relaxed">
-                Organizasyonel hedeflerinize ozel yapay zeka yol haritasi ve
-                cozumler tasarlariz.
-              </p>
-            </div>
-
-            <!-- Step 3 -->
-            <div class="relative fade-up delay-3">
-              <div
-                class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-headline font-extrabold text-lg mb-6 relative z-10 shadow-lg shadow-primary/20"
-              >
-                3
-              </div>
-              <h4 class="text-xl font-bold font-headline mb-3 text-on-surface">
-                Uygulama
-              </h4>
-              <p class="text-secondary font-body text-sm leading-relaxed">
-                Sistemleri kurar ve optimize ederiz. Gunluk is akislarinda sifir
-                kesinti ile entegrasyon saglariz.
-              </p>
-            </div>
-
-            <!-- Step 4 -->
-            <div class="relative fade-up delay-4">
-              <div
-                class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center font-headline font-extrabold text-lg mb-6 relative z-10 shadow-lg shadow-primary/20"
-              >
-                4
-              </div>
-              <h4 class="text-xl font-bold font-headline mb-3 text-on-surface">
-                Olcekleme
-              </h4>
-              <p class="text-secondary font-body text-sm leading-relaxed">
-                Surekli gelisim ve destek saglariz. Is zekaniz olgunlastikca
-                sistemler genisler.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== NEDEN HADOLEM ==================== -->
-      <section class="py-28 lg:py-36 bg-white relative" id="neden">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-          <div
-            class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center"
-          >
-            <div class="fade-up">
-              <span
-                class="text-primary font-bold tracking-[0.2em] font-label uppercase text-xs mb-4 block"
-                >Neden HaDoLeM?</span
-              >
-              <h2
-                class="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-on-surface mb-8 leading-tight"
-              >
-                Sadece otomasyon degil,
-                <span class="text-primary">akilli sistemler</span> kuruyoruz
-              </h2>
-              <p class="text-secondary text-lg font-body mb-10 leading-relaxed">
-                Teknolojiyi sadece bir arac olarak degil, is sureclerinin aktif
-                bir parcasi haline getiriyoruz. Daha fazla calismak degil, daha
-                akilli calismak icin yaninizdayiz.
-              </p>
-
-              <div class="space-y-5">
-                <div class="flex items-start gap-4 fade-up delay-1">
-                  <div
-                    class="w-10 h-10 rounded-lg bg-primary/8 flex items-center justify-center flex-shrink-0 mt-0.5"
-                  >
-                    <span class="material-symbols-outlined text-primary text-xl"
-                      >search</span
-                    >
-                  </div>
-                  <div>
-                    <h4 class="font-bold font-headline text-on-surface mb-1">
-                      Is sureclerinizi analiz ederiz
-                    </h4>
-                    <p class="text-secondary text-sm font-body">
-                      Mevcut is akislarinizdaki darbogazlari ve firsat
-                      alanlarini tespit ederiz.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-4 fade-up delay-2">
-                  <div
-                    class="w-10 h-10 rounded-lg bg-tertiary/8 flex items-center justify-center flex-shrink-0 mt-0.5"
-                  >
-                    <span
-                      class="material-symbols-outlined text-tertiary text-xl"
-                      >design_services</span
-                    >
-                  </div>
-                  <div>
-                    <h4 class="font-bold font-headline text-on-surface mb-1">
-                      Size ozel cozumler tasarlariz
-                    </h4>
-                    <p class="text-secondary text-sm font-body">
-                      Her isletme benzersizdir. Ihtiyaclariniza ozel ajanlar ve
-                      is akislari gelistiririz.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-4 fade-up delay-3">
-                  <div
-                    class="w-10 h-10 rounded-lg bg-primary/8 flex items-center justify-center flex-shrink-0 mt-0.5"
-                  >
-                    <span class="material-symbols-outlined text-primary text-xl"
-                      >build</span
-                    >
-                  </div>
-                  <div>
-                    <h4 class="font-bold font-headline text-on-surface mb-1">
-                      Kurar ve optimize ederiz
-                    </h4>
-                    <p class="text-secondary text-sm font-body">
-                      Sistemleri hayata gecirir, performanslarini surekli izler
-                      ve iyilestiririz.
-                    </p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-4 fade-up delay-4">
-                  <div
-                    class="w-10 h-10 rounded-lg bg-tertiary/8 flex items-center justify-center flex-shrink-0 mt-0.5"
-                  >
-                    <span
-                      class="material-symbols-outlined text-tertiary text-xl"
-                      >support_agent</span
-                    >
-                  </div>
-                  <div>
-                    <h4 class="font-bold font-headline text-on-surface mb-1">
-                      Surekli destek saglariz
-                    </h4>
-                    <p class="text-secondary text-sm font-body">
-                      Kurulumdan sonra sizi yalniz birakmayiz. Surekli gelisim
-                      ve destek yaninizdayiz.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Visual side -->
-            <div class="relative fade-up delay-2">
-              <div
-                class="bg-surface rounded-3xl p-10 border border-outline-variant/20 relative overflow-hidden"
-              >
-                <!-- Decorative background -->
-                <div
-                  class="absolute top-0 right-0 w-48 h-48 bg-primary/3 rounded-full blur-3xl pointer-events-none"
-                ></div>
-
-                <div class="relative z-10 space-y-6">
-                  <!-- Metric card -->
-                  <div
-                    class="bg-white rounded-2xl p-6 shadow-sm border border-outline-variant/10"
-                  >
-                    <div class="flex items-center justify-between mb-4">
-                      <span
-                        class="text-sm font-medium text-secondary font-label"
-                        >Operasyonel Verimlilik</span
-                      >
-                      <span
-                        class="text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded-full"
-                        >+70%</span
-                      >
-                    </div>
-                    <div
-                      class="w-full h-2 bg-surface-dim rounded-full overflow-hidden"
-                    >
-                      <div
-                        class="h-full bg-gradient-to-r from-primary to-tertiary rounded-full"
-                        style="width: 85%"
-                      ></div>
-                    </div>
-                  </div>
-
-                  <!-- Activity items -->
-                  <div
-                    class="bg-white rounded-2xl p-6 shadow-sm border border-outline-variant/10"
-                  >
-                    <div
-                      class="text-sm font-medium text-secondary font-label mb-4"
-                    >
-                      Otomasyon Aktivitesi
-                    </div>
-                    <div class="space-y-3">
-                      <div class="flex items-center gap-3">
-                        <div
-                          class="w-8 h-8 rounded-lg bg-primary/8 flex items-center justify-center"
-                        >
-                          <span
-                            class="material-symbols-outlined text-primary text-sm"
-                            >mail</span
-                          >
-                        </div>
-                        <div class="flex-1">
-                          <div class="text-sm font-medium text-on-surface">
-                            142 e-posta otomatik yanitlandi
-                          </div>
-                          <div class="text-xs text-secondary">Son 24 saat</div>
-                        </div>
-                        <span
-                          class="material-symbols-outlined text-green-500 text-lg"
-                          >check_circle</span
-                        >
-                      </div>
-                      <div class="flex items-center gap-3">
-                        <div
-                          class="w-8 h-8 rounded-lg bg-tertiary/8 flex items-center justify-center"
-                        >
-                          <span
-                            class="material-symbols-outlined text-tertiary text-sm"
-                            >smart_toy</span
-                          >
-                        </div>
-                        <div class="flex-1">
-                          <div class="text-sm font-medium text-on-surface">
-                            89 chatbot gorusmesi tamamlandi
-                          </div>
-                          <div class="text-xs text-secondary">Son 24 saat</div>
-                        </div>
-                        <span
-                          class="material-symbols-outlined text-green-500 text-lg"
-                          >check_circle</span
-                        >
-                      </div>
-                      <div class="flex items-center gap-3">
-                        <div
-                          class="w-8 h-8 rounded-lg bg-primary/8 flex items-center justify-center"
-                        >
-                          <span
-                            class="material-symbols-outlined text-primary text-sm"
-                            >sync</span
-                          >
-                        </div>
-                        <div class="flex-1">
-                          <div class="text-sm font-medium text-on-surface">
-                            3 platform arasi veri senkronizasyonu
-                          </div>
-                          <div class="text-xs text-secondary">Otomatik</div>
-                        </div>
-                        <span
-                          class="material-symbols-outlined text-green-500 text-lg"
-                          >check_circle</span
-                        >
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Time saved -->
-                  <div
-                    class="bg-gradient-to-r from-primary/5 to-tertiary/5 rounded-2xl p-6 border border-primary/10"
-                  >
-                    <div class="flex items-center gap-4">
-                      <div
-                        class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center"
-                      >
-                        <span
-                          class="material-symbols-outlined text-primary text-2xl"
-                          >schedule</span
-                        >
-                      </div>
-                      <div>
-                        <div
-                          class="text-2xl font-extrabold font-headline text-on-surface"
-                        >
-                          127 saat
-                        </div>
-                        <div class="text-sm text-secondary font-label">
-                          Bu ay tasarruf edilen zaman
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== VIZYON & MISYON ==================== -->
-      <section class="py-28 lg:py-36 bg-surface relative" id="vizyon">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-          <div class="text-center mb-20 fade-up">
-            <span
-              class="text-primary font-bold tracking-[0.2em] font-label uppercase text-xs mb-4 block"
-              >Vizyon & Misyon</span
-            >
-            <h2
-              class="text-4xl md:text-5xl lg:text-6xl font-extrabold font-headline tracking-tight text-on-surface"
-            >
-              Gelecegi Sekillendirenler
-            </h2>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <!-- Vizyon -->
-            <div
-              class="bg-white rounded-3xl p-10 lg:p-12 border border-outline-variant/20 relative overflow-hidden card-glow fade-up delay-1"
-            >
-              <div
-                class="absolute top-0 right-0 w-64 h-64 bg-primary/3 rounded-full blur-3xl pointer-events-none -translate-y-1/2 translate-x-1/2"
-              ></div>
-              <div class="relative z-10">
-                <div
-                  class="w-14 h-14 rounded-2xl bg-primary/8 flex items-center justify-center mb-8"
-                >
-                  <span class="material-symbols-outlined text-primary text-3xl"
-                    >visibility</span
-                  >
-                </div>
-                <h3
-                  class="text-3xl font-extrabold font-headline mb-6 text-on-surface"
-                >
-                  Vizyonumuz
-                </h3>
-                <p class="text-secondary text-lg font-body leading-relaxed">
-                  Gelecegin is dunyasinda, rutin gorevlerin buyuk cogunlugu
-                  dijital ajanlar tarafindan yurutulecek. Biz HaDoLeM olarak bu
-                  donusumun oncusu olmayi ve isletmelerin bu yeni dunyaya en
-                  hizli sekilde adapte olmasini saglamayi hedefliyoruz.
-                </p>
-              </div>
-            </div>
-
-            <!-- Misyon -->
-            <div
-              class="bg-white rounded-3xl p-10 lg:p-12 border border-outline-variant/20 relative overflow-hidden card-glow fade-up delay-2"
-            >
-              <div
-                class="absolute bottom-0 left-0 w-64 h-64 bg-tertiary/3 rounded-full blur-3xl pointer-events-none translate-y-1/2 -translate-x-1/2"
-              ></div>
-              <div class="relative z-10">
-                <div
-                  class="w-14 h-14 rounded-2xl bg-tertiary/8 flex items-center justify-center mb-8"
-                >
-                  <span class="material-symbols-outlined text-tertiary text-3xl"
-                    >rocket_launch</span
-                  >
-                </div>
-                <h3
-                  class="text-3xl font-extrabold font-headline mb-6 text-on-surface"
-                >
-                  Misyonumuz
-                </h3>
-                <p class="text-secondary text-lg font-body leading-relaxed">
-                  Isletmelere zaman kazandiran, maliyetleri dusuren ve
-                  verimliligi artiran akilli otomasyon cozumleri sunarak,
-                  onlarin buyumesine dogrudan katki saglamak.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Mission statement banner -->
-          <div
-            class="mt-12 bg-gradient-to-r from-on-surface to-on-surface/90 rounded-3xl p-10 lg:p-14 text-center relative overflow-hidden fade-up delay-3"
-          >
-            <div class="absolute inset-0 opacity-5 pointer-events-none">
-              <div class="absolute top-0 left-1/4 w-px h-full bg-white"></div>
-              <div class="absolute top-0 left-2/4 w-px h-full bg-white"></div>
-              <div class="absolute top-0 left-3/4 w-px h-full bg-white"></div>
-            </div>
-            <div class="relative z-10">
-              <p
-                class="text-2xl md:text-3xl lg:text-4xl font-headline font-extrabold text-white leading-snug max-w-4xl mx-auto"
-              >
-                "Dijital donusum artik bir tercih degil,
-                <span class="text-tertiary">bir zorunluluk.</span>"
-              </p>
-              <p class="text-white/50 mt-6 font-label text-sm tracking-wide">
-                HADOLEM FELSEFESI
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== CTA ==================== -->
-      <section class="py-28 lg:py-36 bg-white" id="iletisim">
-        <div class="max-w-7xl mx-auto px-6 lg:px-8">
-          <div
-            class="luminous-cta rounded-[2rem] p-12 md:p-20 lg:p-24 relative overflow-hidden text-center"
-          >
-            <!-- Decorative elements -->
-            <div class="absolute inset-0 pointer-events-none">
-              <div
-                class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"
-              ></div>
-              <div
-                class="absolute bottom-0 left-0 w-72 h-72 bg-tertiary/10 rounded-full blur-3xl -translate-x-1/2 translate-y-1/2"
-              ></div>
-            </div>
-
-            <div class="relative z-10 max-w-3xl mx-auto fade-up">
-              <span
-                class="material-symbols-outlined text-white/30 text-6xl mb-6 block"
-                >neurology</span
-              >
-              <h2
-                class="text-4xl md:text-5xl lg:text-6xl font-extrabold font-headline text-white mb-8 tracking-tight leading-tight"
-              >
-                Gelecek HaDoLeM ile Otomatik
-              </h2>
-              <p class="text-white/70 text-xl mb-12 font-body max-w-xl mx-auto">
-                Isinizi buyutmek icin daha fazla calismaniza degil, daha akilli
-                calismaniza yardimci oluyoruz.
-              </p>
-              <div
-                class="flex flex-col sm:flex-row gap-5 justify-center items-center"
-              >
-                <a
-                  href="mailto:hello@hadolem.ai"
-                  class="bg-white text-primary px-12 py-5 rounded-full font-bold text-lg hover:bg-white/90 transition-all shadow-xl hover:shadow-2xl hover:scale-[1.02]"
-                >
-                  Ucretsiz Gorusme
-                </a>
-                <a
-                  class="text-white/90 font-bold text-lg hover:text-white transition-colors flex items-center gap-2"
-                  href="mailto:hello@hadolem.ai"
-                >
-                  <span class="material-symbols-outlined text-lg">mail</span>
-                  info@hadolem.com
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="w-full py-16 px-6 lg:px-8 bg-on-surface text-white/60">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 max-w-7xl mx-auto">
-        <div class="col-span-1 md:col-span-1">
-          <div class="text-xl font-extrabold text-white mb-4 font-headline">
-            <span class="text-primary">Ha</span><span>Do</span
-            ><span class="text-tertiary">Le</span><span>M</span>
-          </div>
-          <p class="text-white/40 text-sm leading-relaxed font-body">
-            Isin Gelecegini Otomatiklestiriyoruz. Akilli otomasyon cozumleriyle
-            isletmenizi buyutun.
-          </p>
-          <p class="text-white/25 text-xs mt-4 font-label">
-            &copy; 2024 HaDoLeM AI Automation Agency
-          </p>
-        </div>
-        <div>
-          <h5
-            class="font-bold font-headline mb-6 text-white/80 text-sm tracking-wide uppercase"
-          >
-            Navigasyon
-          </h5>
-          <ul class="space-y-3">
-            <li>
-              <a
-                class="text-white/40 hover:text-tertiary transition-colors text-sm"
-                href="#hizmetler"
-                >Hizmetler</a
-              >
-            </li>
-            <li>
-              <a
-                class="text-white/40 hover:text-tertiary transition-colors text-sm"
-                href="#surec"
-                >Surecimiz</a
-              >
-            </li>
-            <li>
-              <a
-                class="text-white/40 hover:text-tertiary transition-colors text-sm"
-                href="#neden"
-                >Neden Biz</a
-              >
-            </li>
-            <li>
-              <a
-                class="text-white/40 hover:text-tertiary transition-colors text-sm"
-                href="#vizyon"
-                >Vizyon</a
-              >
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h5
-            class="font-bold font-headline mb-6 text-white/80 text-sm tracking-wide uppercase"
-          >
-            Kaynaklar
-          </h5>
-          <ul class="space-y-3">
-            <li>
-              <a
-                class="text-white/40 hover:text-tertiary transition-colors text-sm"
-                href="#"
-                >Gizlilik Politikasi</a
-              >
-            </li>
-            <li>
-              <a
-                class="text-white/40 hover:text-tertiary transition-colors text-sm"
-                href="#"
-                >Kullanim Sartlari</a
-              >
-            </li>
-          </ul>
-        </div>
-        <div>
-          <h5
-            class="font-bold font-headline mb-6 text-white/80 text-sm tracking-wide uppercase"
-          >
-            Iletisim
-          </h5>
-          <ul class="space-y-3">
-            <li>
-              <a
-                class="text-white/40 hover:text-tertiary transition-colors text-sm"
-                href="#"
-                >LinkedIn</a
-              >
-            </li>
-            <li>
-              <a
-                class="text-white/40 hover:text-tertiary transition-colors text-sm"
-                href="mailto:info@hadolem.com"
-                >info@hadolem.com</a
-              >
-            </li>
-          </ul>
-        </div>
+    <div class="demo-panel">
+      <div class="demo-options" role="group" aria-label="Örnek senaryolar">
+        <button type="button" aria-pressed="true">Randevu · Diş kliniği</button>
+        <button type="button" aria-pressed="false">Satış · Emlak</button>
+        <button type="button" aria-pressed="false">Destek · Oto servis</button>
       </div>
-    </footer>
+      <ol class="demo-steps" aria-label="İş akışının adımları">
+        <li><small>01 / MÜŞTERİ</small><p></p></li>
+        <li><small>02 / YAPAY ZEKÂ AJANI</small><p></p></li>
+        <li><small>03 / İŞLEM</small><p></p></li>
+      </ol>
+      <div class="demo-footer">
+        <button type="button" class="demo-play" aria-haspopup="dialog">Akışı oynat ↗</button>
+        <p>Örnek müşteri görüşmesi</p>
+      </div>
+    </div>
+  </div>
+  <dialog id="chat" aria-labelledby="chat-title">
+    <div class="chat-shell">
+      <div class="chat-top">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div><strong id="chat-title"></strong><p>Hadolem · Örnek görüşme</p></div>
+        <button type="button" class="chat-close" aria-label="Görüşmeyi kapat" autofocus>×</button>
+      </div>
+      <div class="chat-feed" role="log" aria-label="Mesajlar" tabindex="0"></div>
+      <div class="chat-bottom">
+        <span class="chat-count"></span>
+        <button type="button" class="chat-toggle"></button>
+        <button type="button" class="chat-all">Tümünü göster</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+<script>
+(() => {
+  const section = document.querySelector('#ornekler');
+  const options = [...section.querySelectorAll('.demo-options button')];
+  const steps = section.querySelectorAll('.demo-steps p');
+  const dialog = section.querySelector('#chat');
+  const feed = dialog.querySelector('.chat-feed');
+  const toggle = dialog.querySelector('.chat-toggle');
+  const all = dialog.querySelector('.chat-all');
+  const count = dialog.querySelector('.chat-count');
+  const scenarios = [
+    {
+      title: 'Diş kliniği', customer: 'Ece', agent: 'Klinik asistanı',
+      task: 'Diş hekiminin takvimini kontrol eder ve uygun saatleri sunar.',
+      result: 'Randevuyu kaydeder ve hatırlatma planlar.',
+      messages: [
+        'Diş taşı temizliği için bu hafta iş çıkışı gelebilir miyim?',
+        'Merhaba Ece Hanım, tabii. Saat kaçtan sonra gelebilirsiniz?',
+        '18.00’den sonra. Geçen sefer Selin Hanım’a gelmiştim, yine ona olsa harika olur.',
+        'Selin Hanım’ın çarşamba 18.30 ve cuma 19.00 saatleri boş. Hangisi size uyar?',
+        'Cuma 19.00 olsun. Bir gün önce hatırlatabilir misiniz?',
+        'Elbette. Cuma 19.00 için randevunuzu oluşturdum. Perşembe akşamı size buradan hatırlatma göndereceğim.'
+      ]
+    },
+    {
+      title: 'Emlak ofisi', customer: 'Mert', agent: 'Satış asistanı',
+      task: 'Bütçeyi ve öncelikleri öğrenip uygun ilanları karşılaştırır.',
+      result: 'Ev gösterimini planlar ve danışmana bilgi verir.',
+      messages: [
+        'Merhaba, Bostanlı’da satılık 2+1 arıyorum. Metroya yakın bir ev var mı?',
+        'Merhaba Mert Bey. Bostanlı’da tramvaya yakın, metroya aktarma yapabileceğiniz daireler var. Bütçeniz nedir?',
+        'En fazla 7 milyon. Bir de asansör şart, annemle yaşayacağım.',
+        'İki seçenek buldum. Biri 6,4 milyon TL, durağa 8 dakika. Diğeri 6,9 milyon TL, durağa 3 dakika. İkisinde de asansör var.',
+        'İkincisi güzelmiş. Girişte merdiven var mı?',
+        'Girişte rampa var, asansör de giriş katından başlıyor. Cumartesi 11.00’de evi görmek ister misiniz?',
+        'Evet, o saat bize uyar.',
+        'Cumartesi 11.00 için görüşmeyi planladım. Danışmanımız Derya Hanım sizi apartmanın önünde karşılayacak.'
+      ]
+    },
+    {
+      title: 'Oto servis', customer: 'Deniz', agent: 'Servis asistanı',
+      task: 'Servis kaydından tamamlanan işleri ve teslim saatini kontrol eder.',
+      result: 'Teslim saatini günceller ve servis danışmanına bildirir.',
+      messages: [
+        'Sabah bakıma bıraktığım araç hazır mı? İşten erken çıkmam gerekecek.',
+        'Merhaba Deniz Hanım. Servis fişinizdeki takip numarasını paylaşır mısınız?',
+        'SRV-4821. Bir de silecekleri kontrol edecektiniz.',
+        'Yağ ve filtre değişimi tamamlanmış. Silecekler kontrol edilmiş, değişime gerek görülmemiş. Aracınız 16.30’da hazır olacak.',
+        'Harika, o zaman erken çıkmama gerek yok. 18.15’te alsam açık olur musunuz?',
+        'Evet, teslim bölümümüz 19.00’a kadar açık. Teslim saatinizi 18.15 olarak güncelleyeyim mi?',
+        'Evet lütfen, teşekkürler.',
+        'Teslim saatinizi 18.15 olarak kaydettim ve servis danışmanınıza ilettim. Görüşmek üzere!'
+      ]
+    }
+  ];
+  let scenario;
+  let index = 0;
+  let timer;
+  let paused = false;
+  const typing = document.createElement('div');
+  typing.className = 'typing';
+  typing.setAttribute('aria-hidden', 'true');
 
-    <!-- Scroll animation script -->
-    <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-            }
-          });
-        },
-        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
-      );
+  function select(item) {
+    scenario = scenarios[item];
+    options.forEach((button, i) => button.setAttribute('aria-pressed', i === item));
+    steps[0].textContent = scenario.messages[0];
+    steps[1].textContent = scenario.task;
+    steps[2].textContent = scenario.result;
+    dialog.querySelector('#chat-title').textContent = scenario.title;
+  }
+  options.forEach((button, i) => button.onclick = () => select(i));
+  select(0);
 
-      document
-        .querySelectorAll(".fade-up, .line-reveal")
-        .forEach((el) => observer.observe(el));
-    </script>
-  </body>
+  function appendMessage() {
+    const row = document.createElement('div');
+    row.className = index % 2 ? 'agent' : 'customer';
+    const name = document.createElement('strong');
+    name.textContent = index % 2 ? scenario.agent : scenario.customer;
+    const message = document.createElement('p');
+    message.textContent = scenario.messages[index++];
+    row.append(name, message);
+    feed.append(row);
+  }
+
+  function update() {
+    clearTimeout(timer);
+    typing.remove();
+    const total = scenario.messages.length;
+    const done = index === total;
+    count.textContent = index + ' / ' + total;
+    toggle.textContent = done ? 'Tekrar oynat' : paused ? 'Devam et' : 'Duraklat';
+    all.hidden = done;
+    if (done || paused) return;
+    typing.textContent = (index % 2 ? scenario.agent : scenario.customer) + ' yazıyor';
+    typing.classList.toggle('right', index % 2 === 0);
+    feed.append(typing);
+    const delay = Math.min(5600, 1350 + scenario.messages[index - 1].length * 34);
+    timer = setTimeout(() => {
+      const follow = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 60;
+      typing.remove();
+      appendMessage();
+      update();
+      if (follow) feed.scrollTop = feed.scrollHeight;
+    }, delay);
+  }
+
+  function start() {
+    feed.replaceChildren();
+    index = 0;
+    paused = false;
+    appendMessage();
+    update();
+  }
+  section.querySelector('.demo-play').onclick = () => {
+    dialog.showModal();
+    start();
+  };
+  toggle.onclick = () => {
+    if (index === scenario.messages.length) return start();
+    paused = !paused;
+    update();
+  };
+  all.onclick = () => {
+    typing.remove();
+    while (index < scenario.messages.length) appendMessage();
+    update();
+    feed.scrollTop = 0;
+    toggle.focus();
+  };
+  dialog.querySelector('.chat-close').onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target === dialog) dialog.close();
+  };
+  dialog.onclose = () => clearTimeout(timer);
+})();
+</script>
+
+<section id="surec" class="wrap process">
+ <h2>Nasıl çalışıyoruz?</h2>
+ <details open><summary>İş akışınızı inceliyoruz</summary><p>Ekibinizle birlikte gerçek bir talebi baştan sona izliyoruz. Hangi adımların zaman aldığını ve nerede insan onayı gerektiğini belirliyoruz.</p></details>
+ <details><summary>İlk sürümü birlikte deniyoruz</summary><p>Ajanı örnek taleplerle test ediyoruz. Yanıt dilini, kullanacağı kaynakları ve hangi durumlarda görevi ekibinize devredeceğini birlikte netleştiriyoruz.</p></details>
+ <details><summary>Sistemlerinize bağlıyoruz</summary><p>Onayladığınız akışı takviminize, müşteri kayıtlarınıza veya e-posta sisteminize bağlıyoruz. Yayına aldıktan sonra sonuçları izleyip akışı geri bildirimlerinize göre iyileştiriyoruz.</p></details>
+</section>
+
+<section id="iletisim" aria-labelledby="contact-heading">
+  <div class="contact-inner">
+    <h2 id="contact-heading">Projenizi konuşalım.</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-label">Bize ulaşın</p>
+        <a class="contact-email" href="mailto:info@hadolem.com">info@hadolem.com</a>
+        <button class="contact-copy" type="button">E-posta adresini kopyala</button>
+        <p class="contact-note contact-status" role="status" aria-live="polite"></p>
+      </div>
+      <form class="contact-form">
+        <label for="contact-project">Aklınızdaki projeyi kısaca anlatın.</label>
+        <textarea id="contact-project" name="project" maxlength="1000" placeholder="Fikrinizden bahsedin…" required></textarea>
+        <button class="contact-submit" type="submit">E-posta hazırla ↗</button>
+        <p class="contact-note">Bu düğme, mesajınızla birlikte e-posta uygulamanızı açar.</p>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const section = document.getElementById('iletisim');
+  section.querySelector('.contact-copy').addEventListener('click', async () => {
+    const status = section.querySelector('.contact-status');
+    try { await navigator.clipboard.writeText('info@hadolem.com'); status.textContent = 'E-posta adresi kopyalandı.'; }
+    catch { status.textContent = 'Kopyalanamadı. Adresi seçerek kopyalayabilirsiniz.'; }
+  });
+  section.querySelector('.contact-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const field = section.querySelector('#contact-project');
+    const message = field.value.trim();
+    if (!message) {
+      field.value = '';
+      field.reportValidity();
+      return;
+    }
+    window.location.href = 'mailto:info@hadolem.com?subject=' + encodeURIComponent('Proje hakkında') + '&body=' + encodeURIComponent(message);
+  });
+})();
+</script>
+
+</main></div>
+<footer><div class="wrap"><strong>© Hadolem</strong><a href="#bas">Başa dön ↑</a></div></footer>
+<script>
+const menu = document.querySelector('#menu');
+const nav = document.querySelector('#nav');
+function showMenu(open) {
+  menu.setAttribute('aria-expanded', open);
+  nav.classList.toggle('open', open);
+  menu.textContent = open ? '×' : '☰';
+}
+menu.onclick = () => showMenu(!nav.classList.contains('open'));
+nav.onclick = () => showMenu(false);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') showMenu(false);
+});
+</script>
+<script>
+(() => {
+  const canvas = document.querySelector('#art');
+  const ctx = canvas.getContext('2d');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const {sin, cos, PI} = Math;
+  const tau = PI * 2;
+  const stars = Array.from({length:620}, () => [Math.random()*720-360, Math.random()*720-360, Math.random()]);
+  function draw(time) {
+    const size = canvas.width;
+    ctx.setTransform(size/720,0,0,size/720,size/2,size/2);
+    ctx.clearRect(-360,-360,720,720);
+    ctx.globalCompositeOperation = 'lighter';
+    for(const [x,y,s] of stars) {
+      ctx.fillStyle = 'rgba(105,225,226,' + s*Math.max(0,1-Math.hypot(x,y)/350) + ')';
+      ctx.fillRect(x,y,s*2,s*2);
+    }
+    const hue = ctx.createLinearGradient(-130,-210,135,200);
+    hue.addColorStop(0,'#53ffc4');
+    hue.addColorStop(.48,'#1bbfbf');
+    hue.addColorStop(1,'#426aff');
+    ctx.strokeStyle = hue;
+    ctx.fillStyle = hue;
+    // A rotating, pleated tube with a changing cross-section.
+    for(let j=0;j<156;j++) {
+      const v = j*tau/156;
+      ctx.beginPath();
+      for(let i=0;i<=360;i++) {
+        const u = i*tau/360;
+        const twist = v+2*u+time;
+        const radius = 157+32*sin(3*u+time)+80*cos(twist);
+        const x = radius*cos(u);
+        const y = radius*sin(u);
+        const z = 90*sin(twist)+59*cos(3*u+time);
+        const px = x*.89+y*.45;
+        const py = (y*.89-x*.45)*.79+z*.61;
+        ctx.lineTo(px,py);
+        if((i+j)%10===0) {
+          ctx.globalAlpha = .65;
+          ctx.fillRect(px,py,1.45,1.45);
+        }
+      }
+      ctx.lineWidth = j%13===0 ? 1.25 : .72;
+      ctx.globalAlpha = .19+.14*cos(v*5);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  let last = 0;
+  function frame(now) {
+    if (!motion.matches && now-last>48 && canvas.getBoundingClientRect().bottom>0) {
+      draw(now*.00018);
+      last=now;
+    }
+    requestAnimationFrame(frame);
+  }
+  new ResizeObserver(() => {
+    canvas.width = canvas.height = Math.round(canvas.clientWidth*Math.min(devicePixelRatio,2));
+    draw(0);
+  }).observe(canvas);
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</body>
 </html>
